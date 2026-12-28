@@ -29,6 +29,7 @@ public class Calculator extends Application {
     // Initializes display, button map, and controller object
     private TextField disp;
     private TextField histDisp;
+    private CalculatorMode currentMode = CalculatorMode.STANDARD;
     private final Map<String, Button> buttons = new HashMap<>();
     private final Controller control = new Controller();
 
