@@ -3,14 +3,11 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.RowConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import java.util.HashMap;
@@ -30,22 +27,16 @@ public class Calculator extends Application {
     private TextField disp;
     private TextField histDisp;
     private CalculatorMode currentMode = CalculatorMode.STANDARD;
+    private BorderPane root;
     private final Map<String, Button> buttons = new HashMap<>();
     private final Controller control = new Controller();
 
     @Override
     public void start(Stage stage) {
 
-        setupDisplays();
-
-        GridPane grid = createButtonGrid();
-
-        VBox displayBox = new VBox(histDisp, disp);
-        displayBox.setId("display-box");
-        VBox root = new VBox(25, displayBox, grid);
-        root.setPadding(new Insets(10));
-        root.setAlignment(Pos.TOP_CENTER);
-        VBox.setVgrow(grid, Priority.ALWAYS);
+        root = new BorderPane();
+        root.setCenter(createStandardLayout());
+        root.setTop(createNavigationBar());
 
         Scene scene = new Scene(root, 500, 650);
 
@@ -57,7 +48,7 @@ public class Calculator extends Application {
         stage.setTitle("Calculator");
         stage.setScene(scene);
         stage.setResizable(true);
-        stage.setMinHeight(500);
+        stage.setMinHeight(550);
         stage.setMinWidth(350);
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/icons/calculator.png")));
         stage.show();
@@ -104,7 +95,7 @@ public class Calculator extends Application {
         for (int i = 0; i < 6; i++) {
 
             RowConstraints row = new RowConstraints();
-            row.setPercentHeight(18);
+            row.setPercentHeight(100.0 / 6);
             row.setVgrow(Priority.ALWAYS);
             grid.getRowConstraints().add(row);
         }
@@ -574,6 +565,35 @@ public class Calculator extends Application {
 
             button.getStyleClass().add("keyboard-pressed");
         }
+    }
+    
+    private VBox createStandardLayout() {
+        
+        setupDisplays();
+        
+        GridPane grid = createButtonGrid();
+        
+        VBox displayBox = new VBox(histDisp, disp);
+        displayBox.setId("display-box");
+        VBox standardLayout = new VBox(25, displayBox, grid);
+        standardLayout.setPadding(new Insets(10));
+        standardLayout.setAlignment(Pos.TOP_CENTER);
+        VBox.setVgrow(grid, Priority.ALWAYS);
+        
+        return standardLayout;
+    }
+    
+    private HBox createNavigationBar() {
+        
+        ComboBox<CalculatorMode> modeSelector = new ComboBox<>();
+        modeSelector.getItems().addAll(CalculatorMode.values());
+        modeSelector.setValue(currentMode);
+        modeSelector.setFocusTraversable(false);
+        HBox navigationBar = new HBox(modeSelector);
+        navigationBar.setPadding(new Insets(10));
+        navigationBar.setAlignment(Pos.CENTER_LEFT);
+        
+        return navigationBar;
     }
 
     public static void main(String[] args) {

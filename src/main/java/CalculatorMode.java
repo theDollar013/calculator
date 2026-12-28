@@ -1,5 +1,12 @@
 public enum CalculatorMode {
 
-    STANDARD,
-    SCIENTIFIC
+    STANDARD("Standard"),
+    SCIENTIFIC("Scientific");
+    
+    private final String displayName;
+    
+    private CalculatorMode(String displayName) {
+        
+        this.displayName = displayName;
+    }
 }
