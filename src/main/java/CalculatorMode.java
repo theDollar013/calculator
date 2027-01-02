@@ -5,8 +5,14 @@ public enum CalculatorMode {
     
     private final String displayName;
     
-    private CalculatorMode(String displayName) {
+    CalculatorMode(String displayName) {
         
         this.displayName = displayName;
+    }
+    
+    @Override
+    public String toString() {
+        
+        return displayName;
     }
 }

@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.*;
@@ -28,6 +29,8 @@ public class Calculator extends Application {
     private TextField histDisp;
     private CalculatorMode currentMode = CalculatorMode.STANDARD;
     private BorderPane root;
+    private VBox standardLayout;
+    private VBox scientificLayout;
     private final Map<String, Button> buttons = new HashMap<>();
     private final Controller control = new Controller();
 
@@ -583,12 +586,47 @@ public class Calculator extends Application {
         return standardLayout;
     }
     
+    private VBox createScientificLayout() {
+        
+        Label placeholder = new Label("Scientific Mode");
+        VBox scientificLayout = new VBox(placeholder);
+        scientificLayout.setAlignment(Pos.CENTER);
+        
+        return scientificLayout;
+    }
+    
+    private void switchMode(CalculatorMode mode) {
+    
+        if (currentMode == mode) {
+        
+            return;
+        }
+        
+        switch (mode) {
+            
+            case STANDARD -> {
+            
+                currentMode = mode;
+                root.setCenter(createStandardLayout());
+            }
+            
+            case SCIENTIFIC -> {
+                
+                currentMode = mode;
+                root.setCenter(createScientificLayout());
+            }
+        }
+    }
+    
     private HBox createNavigationBar() {
         
         ComboBox<CalculatorMode> modeSelector = new ComboBox<>();
         modeSelector.getItems().addAll(CalculatorMode.values());
         modeSelector.setValue(currentMode);
         modeSelector.setFocusTraversable(false);
+        
+        modeSelector.setOnAction(event -> switchMode(modeSelector.getValue()));
+        
         HBox navigationBar = new HBox(modeSelector);
         navigationBar.setPadding(new Insets(10));
         navigationBar.setAlignment(Pos.CENTER_LEFT);
