@@ -38,7 +38,9 @@ public class Calculator extends Application {
     public void start(Stage stage) {
 
         root = new BorderPane();
-        root.setCenter(createStandardLayout());
+        standardLayout = createStandardLayout();
+        scientificLayout = createScientificLayout();
+        root.setCenter(standardLayout);
         root.setTop(createNavigationBar());
 
         Scene scene = new Scene(root, 500, 650);
@@ -607,13 +609,13 @@ public class Calculator extends Application {
             case STANDARD -> {
             
                 currentMode = mode;
-                root.setCenter(createStandardLayout());
+                root.setCenter(standardLayout);
             }
             
             case SCIENTIFIC -> {
                 
                 currentMode = mode;
-                root.setCenter(createScientificLayout());
+                root.setCenter(scientificLayout);
             }
         }
     }
